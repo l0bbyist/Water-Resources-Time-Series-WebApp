@@ -1,0 +1,30 @@
+body { 
+  background-color: #f5f6fa; 
+}
+
+.card { 
+  border-radius: 12px; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
+}
+
+.btn-submit { 
+  background-color: #28a745; 
+  color: white; 
+  font-weight: bold; 
+}
+
+.btn-submit:hover { 
+  background-color: #218838; 
+}
+
+.table thead th { 
+  background-color: #e9ecef; 
+}
+
+.navbar-brand { 
+  font-weight: bold; 
+}
+
+.recent-card { 
+  margin-top: 2rem; 
+}

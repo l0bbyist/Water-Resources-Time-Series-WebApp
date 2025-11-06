@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/eriki.css' %}">
+</head>
+
+<body>
+    <div class="login-container">
+        <form action="{% url 'login' %}" method="POST">
+            {% csrf_token %}
+            <img src="{% static 'img/emlem.png' %}" alt="Logo" class="logo">
+
+            <h1>Ministry of Water</h1>
+            <h2>DWRT System</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="error">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <div class="form-row">
+                <input type="text" name="username" id="usernameInput" class="form-input" placeholder="Enter your username" required autocomplete="username">
+                <label for="usernameInput" class="form-label">Username</label>
+            </div>
+
+            <div class="form-row">
+                <input type="password" name="password" id="passwordInput" class="form-input" placeholder="Enter password" required autocomplete="current-password">
+                <label for="passwordInput" class="form-label">Password</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+        <p>Never share your password</p>
+    </div>
+</body>
+
+</html>
