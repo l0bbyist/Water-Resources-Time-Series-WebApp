@@ -1,19 +1,14 @@
-# readings/models.py
 
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import MinValueValidator, MaxValueValidator
 from decimal import Decimal
 
-# ============================================
+
 # CUSTOM USER MODEL
-# ============================================
 
 class User(AbstractUser):
-    """
-    Extended User model with custom roles for water readings system.
-    Roles: SUPER_USER (Django admin), BASIN_ADMIN (manages basin), READER (field staff)
-    """
+    
     
     class Role(models.TextChoices):
         SUPER_USER = 'SUPER_USER', 'Super User'
@@ -60,14 +55,9 @@ class User(AbstractUser):
         super().save(*args, **kwargs)
 
 
-# ============================================
-# BASIN MODEL
-# ============================================
 
 class Basin(models.Model):
-    """
-    Water basin/watershed - top level geographical unit
-    """
+  
     basin_code = models.CharField(
         max_length=20,
         unique=True,
@@ -118,15 +108,7 @@ class Basin(models.Model):
         return self.sites.filter(is_active=True).count()
 
 
-# ============================================
-# BASIN SITE MODEL (Monitoring Locations)
-# ============================================
-
 class BasinSite(models.Model):
-    """
-    Monitoring site/station within a basin - where readings are taken
-    Aquarius equivalent: Location
-    """
     
     class SiteType(models.TextChoices):
         STREAM_GAUGE = 'STREAM_GAUGE', 'Stream Gauging Station'
@@ -228,15 +210,8 @@ class BasinSite(models.Model):
         return self.readings.order_by('-scheduled_datetime').first()
 
 
-# ============================================
-# PARAMETER MODEL
-# ============================================
-
 class Parameter(models.Model):
-    """
-    Measurement parameters (Stage, Flow, Temperature, etc.)
-    Aquarius equivalent: Parameter
-    """
+    
     parameter_code = models.CharField(
         max_length=20,
         unique=True,
@@ -271,15 +246,8 @@ class Parameter(models.Model):
         return f"{self.parameter_code} - {self.parameter_name} ({self.unit})"
 
 
-# ============================================
-# READING SCHEDULE MODEL
-# ============================================
-
 class ReadingSchedule(models.Model):
-    """
-    Defines scheduled reading times for site-parameter combinations
-    """
-    
+   
     class ScheduleName(models.TextChoices):
         MORNING = 'MORNING', 'Morning (06:00)'
         NOON = 'NOON', 'Noon (12:00)'
@@ -322,16 +290,8 @@ class ReadingSchedule(models.Model):
         return f"{self.site.site_code} - {self.parameter.parameter_code} - {self.schedule_name}"
 
 
-# ============================================
-# READING MODEL (Time-Series Data)
-# ============================================
-
 class Reading(models.Model):
-    """
-    Individual reading/measurement taken at a site
-    Aquarius equivalent: Time-Series Point
-    """
-    
+   
     class QualityGrade(models.TextChoices):
         A = 'A', 'Excellent - On-time, validated'
         B = 'B', 'Good - Slightly late'
@@ -493,9 +453,8 @@ class Reading(models.Model):
         return False
 
 
-# ============================================
+
 # EXPORT LOG MODEL
-# ============================================
 
 class ExportLog(models.Model):
     """
